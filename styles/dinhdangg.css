@@ -1,0 +1,709 @@
+@charset "utf-8";
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, Tahoma, Geneva, Verdana, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #fdfefe;
+    color: #2c3e50;
+}
+
+.topbar {
+    background: #114e3f;
+    color: #e8f5e9;
+    text-align: center;
+    padding: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+header {
+    background: rgba(255, 255, 255, 0.95);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 8%;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #f0f4f1;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.logo h2 {
+    color: #1e6f5c;
+    font-weight: 800;
+    font-size: 26px;
+    letter-spacing: -0.5px;
+}
+
+.logo span {
+    color: #ff914d;
+}
+
+nav a {
+    text-decoration: none;
+    margin: 0 18px;
+    color: #555;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    font-size: 15px;
+    position: relative;
+}
+
+nav a:hover {
+    color: #1e6f5c;
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: #ff914d;
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+.icons {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    font-size: 18px;
+    color: #444;
+}
+
+.icons i:hover {
+    color: #ff914d;
+    transform: scale(1.1);
+}
+
+.cart {
+    position: relative;
+}
+
+.cart-count {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background: #ff914d;
+    color: white;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 20px;
+}
+
+.login-btn {
+    background: #1e6f5c;
+    color: white;
+    padding: 10px 24px;
+    border: none;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.login-btn:hover {
+    background: #ff914d;
+    transform: translateY(-2px);
+}
+
+.banner {
+    height: 70vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.25)), url("../image/z7902496918844_0a20a92aff2b50b8631188e7cf0a498e.jpg");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    position: relative;
+}
+
+.banner-content {
+    z-index: 2;
+    max-width: 750px;
+    padding: 20px;
+}
+
+.banner h1 {
+    font-size: 50px;
+    font-weight: 800;
+    margin-bottom: 15px;
+    letter-spacing: -1px;
+}
+
+.banner p {
+    font-size: 18px;
+    margin-bottom: 35px;
+    font-weight: 400;
+    opacity: 0.95;
+}
+
+.banner button {
+    background: #ff914d;
+    color: white;
+    border: none;
+    padding: 16px 42px;
+    border-radius: 30px;
+	font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.banner button:hover {
+    background: #fff;
+    color: #1e6f5c;
+    transform: translateY(-3px);
+}
+
+.animated-gif {
+    position: absolute;
+    bottom: 30px;
+    right: 80px;
+    width: 90px;
+    z-index: 2;
+    animation: bounce 3s infinite ease-in-out;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.features {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 0 20px;
+    margin-top: -40px;
+    position: relative;
+    z-index: 5;
+}
+
+.feature-box {
+    background: white;
+    width: 280px;
+    padding: 30px 25px;
+    text-align: center;
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0,0,0,.06);
+    transition: all 0.3s ease;
+    border: 1px solid #f1f5f2;
+}
+
+.feature-box:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(30, 111, 92, 0.1);
+}
+
+.feature-box i {
+    font-size: 32px;
+    color: #1e6f5c;
+    margin-bottom: 15px;
+}
+
+.feature-box h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+    color: #114e3f;
+}
+
+.feature-box p {
+    font-size: 14px;
+    color: #666;
+}
+
+section {
+    padding: 80px 8% 40px 8%;
+}
+
+.title {
+    text-align: center;
+    font-size: 32px;
+    color: #114e3f;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 50px;
+    font-size: 15px;
+}
+
+.products {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+.card {
+    background: white;
+    width: 280px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,.03);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    border: 1px solid #eee;
+    position: relative;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0,0,0,.1);
+}
+
+.badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #ff914d;
+    color: white;
+    padding: 5px 12px;
+    font-size: 11px;
+    font-weight: bold;
+    border-radius: 20px;
+    z-index: 1;
+}
+
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.card:hover img {
+    transform: scale(1.04);
+}
+
+.content {
+    padding: 20px;
+}
+
+.content h3 {
+    font-size: 16px;
+    color: #2c3e50;
+    margin-bottom: 6px;
+    font-weight: 700;
+    height: 44px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.price {
+    font-size: 18px;
+    font-weight: 700;
+    color: #e67e22;
+    margin: 10px 0 15px 0;
+}
+
+.buy {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #1e6f5c;
+    background: transparent;
+    color: #1e6f5c;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.buy:hover {
+    background: #1e6f5c;
+    color: white;
+}
+.account-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 40px;
+    background: #f4fcf9;
+    padding: 60px 40px;
+    border-radius: 24px;
+}
+
+.form-box {
+    background: white;
+    flex: 1;
+    min-width: 320px;
+    max-width: 450px;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(30,111,92,0.05);
+}
+
+.form-box h2 {
+    text-align: center;
+    color: #114e3f;
+    margin-bottom: 30px;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #4a5568;
+    font-size: 13px;
+}
+
+.form-group input[type="text"],
+.form-group input[type="password"],
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    background: #f8fafc;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #1e6f5c;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(30,111,92,0.15);
+}
+
+.radio-group, .checkbox-group {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.radio-group label, .checkbox-group label {
+    display: inline;
+    font-weight: 500;
+    cursor: pointer;
+    font-size: 14px;
+    color: #4a5568;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    background: #1e6f5c;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.submit-btn:hover {
+    background: #114e3f;
+    transform: translateY(-1px);
+}
+
+footer {
+    background: #111614;
+    color: #94a3b8;
+    text-align: center;
+    padding: 50px 20px;
+    margin-top: 60px;
+    line-height: 1.8;
+    font-size: 14px;
+    border-top: 4px solid #1e6f5c;
+}
+
+footer strong {
+    color: white;
+    font-size: 18px;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+footer a {
+    color: #ff914d;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* --- PHẦN CSS CHO HỘP THOẠI CHATBOX ĐẸP & HIỆN ĐẠI --- */
+
+/* Nút bong bóng chat tròn góc dưới màn hình */
+.chat-button {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #1e6f5c, #114e3f);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 26px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    z-index: 9999;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.chat-button:hover {
+    transform: scale(1.08) translateY(-3px);
+    box-shadow: 0 6px 20px rgba(30, 111, 92, 0.4);
+}
+
+/* Khung hộp thoại chat chính */
+.chat-box {
+    position: fixed;
+    bottom: 100px;
+    right: 25px;
+    width: 360px;
+    height: 520px; /* Tăng nhẹ chiều cao để không gian thở rộng rãi hơn */
+    background-color: #ffffff;
+    border-radius: 20px; /* Bo tròn góc hiện đại hơn */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    display: none; /* Ẩn mặc định, bật bằng JS */
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 9999;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Tiêu đề thanh chat đầu khung */
+.chat-header {
+    background: linear-gradient(135deg, #114e3f, #1e6f5c);
+    color: white;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.chat-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.chat-title h4 {
+    margin: 0;
+    font-size: 15px;
+    color: #ffffff;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.chat-title p {
+    margin: 2px 0 0 0;
+    font-size: 11px;
+    color: #cce7dd;
+}
+
+/* Chấm xanh trạng thái Online */
+.status-dot {
+    width: 9px;
+    height: 9px;
+    background-color: #2ecc71;
+    border-radius: 50%;
+    display: inline-block;
+    position: relative;
+}
+
+.status-dot::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: #2ecc71;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+    top: 0;
+    left: 0;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 0.8; }
+    70% { transform: scale(2.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 0; }
+}
+
+.close-icon {
+    cursor: pointer;
+    font-size: 18px;
+    opacity: 0.75;
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.close-icon:hover {
+    opacity: 1;
+    transform: rotate(90deg);
+}
+
+/* Khung chứa các dòng tin nhắn */
+.chat-messages {
+    flex: 1;
+    background-color: #f7faf8;
+    padding: 20px 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    scroll-behavior: smooth;
+}
+
+/* Tin nhắn tổng thể */
+.message {
+    max-width: 80%;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+}
+
+/* Tin nhắn của Tư Vấn Viên (Bot) */
+.message.bot {
+    background: #ffffff;
+    border: 1px solid #e8f2ee;
+    border-radius: 16px 16px 16px 4px;
+    color: #2b4c43;
+    align-self: flex-start;
+}
+
+/* Tin nhắn của Khách Hàng (User) */
+.message.user {
+    background: #1e6f5c;
+    color: white;
+    border-radius: 16px 16px 4px 16px;
+    align-self: flex-end;
+    box-shadow: 0 3px 8px rgba(30, 111, 92, 0.15);
+}
+
+/* Khối nút gợi ý nhanh câu hỏi */
+.chat-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+    padding-bottom: 5px;
+}
+
+.suggest-btn {
+    background: #ffffff;
+    border: 1px solid #d1e7df;
+    color: #1e6f5c;
+    padding: 8px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 500;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.suggest-btn:hover {
+    background: #1e6f5c;
+    color: white;
+    border-color: #1e6f5c;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 6px rgba(30, 111, 92, 0.15);
+}
+
+/* Khung nhập text phía dưới cùng */
+.chat-input-area {
+    padding: 15px;
+    border-top: 1px solid #f0f0f0;
+    display: flex;
+    gap: 10px;
+    background-color: #ffffff;
+    align-items: center;
+}
+
+.chat-input-area input {
+    flex: 1;
+    border: 1px solid #e2e8f0;
+    padding: 11px 16px;
+    border-radius: 30px;
+    outline: none;
+    font-size: 13.5px;
+    background-color: #f8fafc;
+    transition: all 0.2s ease;
+}
+
+.chat-input-area input:focus {
+    border-color: #1e6f5c;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(30, 111, 92, 0.1);
+}
+
+/* Nút gửi tin nhắn gửi đi */
+.chat-input-area button {
+    background: #ff914d;
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    box-shadow: 0 3px 8px rgba(255, 145, 77, 0.2);
+}
+
+.chat-input-area button:hover {
+    background: #e07b3b;
+    transform: scale(1.05);
+}
